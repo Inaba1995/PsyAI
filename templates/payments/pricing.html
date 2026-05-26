@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Pricing — PsyAI{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">Choose Your Plan</h2>
+<p class="text-center text-muted mb-5">Start with a free session, then pick what works for you.</p>
+
+<div class="row g-4 justify-content-center">
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100 border-primary">
+      <h5 class="text-primary">Free Trial</h5>
+      <h2 class="display-6 fw-bold">$0</h2>
+      <ul class="list-unstyled my-3">
+        <li><i class="bi bi-check text-success"></i> 5-minute session</li>
+        <li><i class="bi bi-check text-success"></i> Up to 10 messages</li>
+        <li><i class="bi bi-check text-success"></i> Basic support</li>
+        <li class="text-muted"><i class="bi bi-x"></i> Image analysis</li>
+      </ul>
+      <a href="{% url 'register' %}" class="btn btn-outline-primary mt-auto">Get Started</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100 border-warning">
+      <h5 class="text-warning">Weekly</h5>
+      <h2 class="display-6 fw-bold">$6.99<small class="fs-6">/wk</small></h2>
+      <ul class="list-unstyled my-3">
+        <li><i class="bi bi-check text-success"></i> Unlimited chat</li>
+        <li><i class="bi bi-check text-success"></i> Image analysis</li>
+        <li><i class="bi bi-check text-success"></i> Priority support</li>
+        <li><i class="bi bi-check text-success"></i> Cancel anytime</li>
+      </ul>
+      <form method="post" action="{% url 'create-checkout' %}">
+        {% csrf_token %}<input type="hidden" name="plan" value="weekly">
+        <button class="btn btn-warning mt-auto">Subscribe $6.99</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100 border-success">
+      <h5 class="text-success">Monthly</h5>
+      <h2 class="display-6 fw-bold">$19.99<small class="fs-6">/mo</small></h2>
+      <ul class="list-unstyled my-3">
+        <li><i class="bi bi-check text-success"></i> Unlimited chat</li>
+        <li><i class="bi bi-check text-success"></i> Image analysis</li>
+        <li><i class="bi bi-check text-success"></i> Priority support</li>
+        <li><i class="bi bi-check text-success"></i> Best value</li>
+      </ul>
+      <form method="post" action="{% url 'create-checkout' %}">
+        {% csrf_token %}<input type="hidden" name="plan" value="monthly">
+        <button class="btn btn-success mt-auto">Subscribe $19.99</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="card p-4 mt-4 text-center">
+  <h5>Pay Per Minute</h5>
+  <p class="text-muted">$0.99/min — buy in bundles</p>
+  <div class="d-flex gap-2 justify-content-center flex-wrap">
+    <form method="post" action="{% url 'create-checkout' %}">
+      {% csrf_token %}<input type="hidden" name="plan" value="minutes_30">
+      <button class="btn btn-outline-primary">30 min — $29.70</button>
+    </form>
+    <form method="post" action="{% url 'create-checkout' %}">
+      {% csrf_token %}<input type="hidden" name="plan" value="minutes_60">
+      <button class="btn btn-outline-primary">60 min — $59.40</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

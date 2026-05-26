@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Profile — PsyAI{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h2 class="mb-4"><i class="bi bi-person-circle"></i> {{ user.username }}</h2>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <div class="bg-light rounded-3 p-3 text-center">
+            <h4 class="text-primary mb-0">{{ user.balance_minutes }}</h4>
+            <small class="text-muted">Minutes Remaining</small>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="bg-light rounded-3 p-3 text-center">
+            <h4 class="text-success mb-0">{{ user.total_minutes }}</h4>
+            <small class="text-muted">Total Purchased</small>
+          </div>
+        </div>
+      </div>
+
+      <ul class="list-group mb-3">
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Free session used</span>
+          <span class="badge bg-{% if user.free_session_used %}secondary{% else %}success{% endif %}">
+            {% if user.free_session_used %}Yes{% else %}Available{% endif %}
+          </span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Subscription</span>
+          <span class="badge bg-{% if user.is_subscribed %}success{% else %}secondary{% endif %}">
+            {% if user.is_subscribed %}Active{% else %}None{% endif %}
+          </span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Telegram ID</span>
+          <span>{{ user.telegram_id|default:"—" }}</span>
+        </li>
+      </ul>
+
+      <a href="{% url 'pricing' %}" class="btn btn-primary w-100 mb-2">Buy Minutes / Subscribe</a>
+      <a href="{% url 'chat-start' %}" class="btn btn-outline-primary w-100">Start a Session</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

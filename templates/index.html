@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}PsyAI — Your AI Therapist{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75 py-5">
+  <div class="col-lg-6">
+    <h1 class="display-4 fw-bold mb-3">Your AI<br><span class="text-primary">Therapist</span></h1>
+    <p class="lead text-muted mb-4">
+      PsyAI offers confidential AI-powered psychological support. 
+      Chat with an empathetic AI, analyze your emotional state through drawings, 
+      and track your well-being — all in a safe, private space.
+    </p>
+    {% if user.is_authenticated %}
+      <a href="{% url 'chat-start' %}" class="btn btn-primary btn-lg px-5 me-2">
+        <i class="bi bi-chat-dots"></i> Start Free Session
+      </a>
+      <a href="{% url 'analyze' %}" class="btn btn-outline-primary btn-lg px-4">
+        <i class="bi bi-image"></i> Analyze Image
+      </a>
+    {% else %}
+      <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-5">
+        Get Started Free
+      </a>
+      <p class="mt-3 text-muted small">
+        <i class="bi bi-shield-check"></i> Free session included &middot; No credit card required
+      </p>
+    {% endif %}
+  </div>
+  <div class="col-lg-6 text-center">
+    <img src="https://via.placeholder.com/500x400/e8f4fd/2c7be5?text=PsyAI" 
+         class="img-fluid rounded-4 shadow-lg" alt="PsyAI">
+  </div>
+</div>
+
+<div class="row g-4 py-5">
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100">
+      <i class="bi bi-chat-dots text-primary fs-1 mb-3"></i>
+      <h5>AI Chat Therapy</h5>
+      <p class="text-muted small">Empathetic conversations with our AI psychologist. Available 24/7.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100">
+      <i class="bi bi-palette text-success fs-1 mb-3"></i>
+      <h5>Image Analysis</h5>
+      <p class="text-muted small">Upload drawings and get AI-powered emotional analysis.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100">
+      <i class="bi bi-lock text-warning fs-1 mb-3"></i>
+      <h5>Private & Secure</h5>
+      <p class="text-muted small">Your data stays confidential. End-to-end encrypted sessions.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

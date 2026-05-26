@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Session — PsyAI{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card">
+      <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <span><i class="bi bi-chat-dots"></i> Therapy Session #{{ session.id }}</span>
+        <span id="limits">0 / {% if session.is_free %}10 messages{% else %}Unlimited{% endif %}</span>
+      </div>
+      <div id="chat-messages" class="card-body d-flex flex-column" style="height: 60vh; overflow-y: auto;">
+        <div class="text-center text-muted small py-5">
+          <i class="bi bi-chat-quote fs-1"></i>
+          <p class="mt-2">PsyAI is here for you. Share what's on your mind.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="input-group">
+          <input id="msg-input" type="text" class="form-control" placeholder="Type your message..." {% if session.is_free and session.message_count >= 10 %}disabled{% endif %}>
+          <button id="send-btn" class="btn btn-primary" {% if session.is_free and session.message_count >= 10 %}disabled{% endif %}>
+            <i class="bi bi-send"></i> Send
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const sessionId = {{ session.id }};
+  const ws = new WebSocket(`ws://${window.location.host}/ws/chat/${sessionId}/`);
+  const messagesDiv = document.getElementById('chat-messages');
+  const input = document.getElementById('msg-input');
+  const sendBtn = document.getElementById('send-btn');
+  const limitsSpan = document.getElementById('limits');
+
+  ws.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    if (data.type === 'message') {
+      addMessage(data.role, data.content);
+    } else if (data.type === 'limit_reached') {
+      addMessage('system', data.message);
+      input.disabled = true;
+      sendBtn.disabled = true;
+    }
+  };
+
+  function addMessage(role, content) {
+    const div = document.createElement('div');
+    if (role === 'user') {
+      div.className = 'chat-message chat-user ms-auto';
+      div.innerHTML = `<p class="mb-0">${escapeHtml(content)}</p>`;
+    } else if (role === 'assistant') {
+      div.className = 'chat-message chat-ai';
+      div.innerHTML = `<small class="text-primary fw-bold">PsyAI</small><p class="mb-0 mt-1">${escapeHtml(content)}</p>`;
+    } else {
+      div.className = 'text-center text-warning small py-2';
+      div.textContent = content;
+    }
+    messagesDiv.appendChild(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  function escapeHtml(text) {
+    const d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+  }
+
+  sendBtn.onclick = sendMessage;
+  input.onkeypress = function(e) { if (e.key === 'Enter') sendMessage(); };
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage('user', text);
+    ws.send(JSON.stringify({content: text}));
+    input.value = '';
+  }
+</script>
+{% endblock %}
